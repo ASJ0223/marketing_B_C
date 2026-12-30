@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AX 특강 — 퍼포먼스 마케팅</title>
+<style>
+
+  :root {
+    --ink:#111827;--ink-soft:#6b7280;--bg:#f9fafb;--card:#fff;--line:#e5e7eb;
+    --blue:#2563eb;--blue-soft:#eff6ff;--green:#16a34a;--green-soft:#f0fdf4;
+    --amber:#d97706;--amber-soft:#fffbeb;--red:#dc2626;--red-soft:#fef2f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+    font-size:14px;line-height:1.6;}
+
+  /* 헤더 */
+  .lec-header{background:#111827;color:#fff;padding:20px 0 0;}
+  .lec-header-inner{max-width:860px;margin:0 auto;padding:0 24px;
+    display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}
+  .lec-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    color:#9ca3af;text-transform:uppercase;margin-bottom:4px;}
+  .lec-title{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+  .lec-meta{font-size:12px;color:#9ca3af;text-align:right;line-height:1.6;}
+  .kpi-badge{display:inline-block;background:#1f2937;color:#4ade80;
+    padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-top:4px;}
+  .lec-save-row{max-width:860px;margin:0 auto;padding:10px 24px 14px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .btn-header-save{padding:6px 12px;background:#1f2937;color:#e5e7eb;
+    border:1px solid #374151;border-radius:6px;font-size:11.5px;cursor:pointer;}
+  .btn-header-save:hover{background:#374151;}
+  .lec-save-hint{font-size:10.5px;color:#6b7280;}
+
+  /* 탭 네비 */
+  .tab-nav{max-width:860px;margin:0 auto;padding:0 24px;display:flex;gap:0;overflow-x:auto;}
+  .tab-btn{padding:10px 20px;border:none;background:none;color:#9ca3af;font-size:13px;
+    font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;
+    transition:color .15s,border-color .15s;}
+  .tab-btn.active,.tab-btn:hover{color:#fff;}
+  .tab-btn.active{border-bottom-color:#4ade80;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* 세션 공통 */
+  .section-wrap{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+  .section-header{margin-bottom:24px;}
+  .section-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    color:var(--blue);text-transform:uppercase;margin-bottom:5px;}
+  .section-title{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;}
+  .section-desc{font-size:13px;color:var(--ink-soft);line-height:1.7;}
+
+  /* 활동 카드 */
+  .activity-card{background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+  .hook-box{background:var(--blue-soft);border-radius:8px;padding:14px 16px;
+    font-size:14px;color:var(--ink);line-height:1.7;}
+  .identity-metaphor{font-size:14px;font-weight:700;color:var(--blue);
+    background:var(--blue-soft);display:inline-block;padding:6px 12px;
+    border-radius:8px;margin-bottom:10px;}
+  .kpi-display-grid{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .kpi-display-box{background:var(--bg);border-radius:10px;padding:14px 18px;flex:1;min-width:140px;}
+  .kpi-display-label{font-size:11px;color:var(--ink-soft);margin-bottom:6px;}
+  .kpi-current-big{font-size:26px;font-weight:800;color:var(--red);letter-spacing:-.02em;}
+  .kpi-target-big{font-size:22px;font-weight:800;color:var(--green);letter-spacing:-.02em;}
+  .kpi-display-arrow{font-size:20px;color:var(--ink-soft);}
+  .step-badge{display:inline-block;font-size:10px;font-weight:700;
+    background:var(--blue);color:#fff;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
+  .activity-title{font-size:14px;font-weight:700;margin-bottom:6px;}
+  .activity-desc{font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.6;}
+
+  /* 선택지 */
+  .choice-group{display:flex;flex-direction:column;gap:8px;}
+  .choice-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--card);
+    cursor:pointer;font-size:13px;text-align:left;transition:border-color .15s,background .15s;}
+  .choice-btn.active{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);}
+  .choice-num{font-size:15px;font-weight:800;flex-shrink:0;}
+
+  /* 입력 필드 */
+  .blank-item{display:flex;align-items:center;gap:10px;}
+  .blank-label{font-size:12px;color:var(--ink-soft);width:160px;flex-shrink:0;}
+  .blank-input{flex:1;padding:8px 10px;border:1px solid var(--line);
+    border-radius:6px;font-size:13px;}
+  .memo-textarea{width:100%;min-height:60px;border:1px solid var(--line);
+    border-radius:8px;padding:10px 12px;font-size:13px;
+    font-family:inherit;resize:vertical;}
+
+  /* AI 프롬프트 블록 */
+  .ai-prompt-box{background:#1a1a1a;color:#e5e7eb;border-radius:8px;
+    padding:12px 14px;font-size:11.5px;font-family:'SFMono-Regular',Consolas,monospace;
+    line-height:1.8;white-space:pre-wrap;word-break:break-word;
+    max-height:200px;overflow-y:auto;cursor:pointer;}
+
+  /* 게임 링크 */
+  .game-link-box{background:var(--blue-soft);border:1.5px solid #bfdbfe;
+    border-radius:12px;padding:18px 20px;margin-bottom:14px;text-align:center;}
+  .game-link-empty{background:#f3f4f6;border-color:var(--line);}
+  .game-link-label{font-size:11px;font-weight:700;color:var(--ink-soft);
+    text-transform:uppercase;margin-bottom:8px;}
+  .game-link-btn{display:inline-block;padding:12px 28px;background:var(--blue);
+    color:#fff;border-radius:10px;font-size:14px;font-weight:700;
+    text-decoration:none;margin:8px 0;}
+  .game-link-hint{font-size:12px;color:var(--ink-soft);}
+
+  /* 접이식 카드 (학습 전단계 활동 프롬프트 등) — 팩트시트 v1의 검증된 토글 패턴 재사용 */
+  .toggle-card{background:var(--card);border:1px solid var(--line);
+    border-radius:12px;margin-bottom:14px;overflow:hidden;}
+  .toggle-header{display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;cursor:pointer;user-select:none;transition:background .12s;}
+  .toggle-header:hover{background:var(--bg);}
+  .toggle-title{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .toggle-icon{font-size:12px;color:var(--ink-soft);flex-shrink:0;transition:transform .2s;}
+  .toggle-icon.open{transform:rotate(180deg);}
+  .toggle-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .dot-socratic{background:#7c3aed;}
+  .toggle-body{padding:0 18px 16px;font-size:13px;color:#374151;line-height:1.7;display:none;}
+  .toggle-body.open{display:block;}
+
+  /* 의사결정 로그 */
+  .log-legend{font-size:11.5px;color:var(--ink-soft);margin-bottom:14px;
+    display:flex;gap:14px;flex-wrap:wrap;}
+  .dot-blue{width:10px;height:10px;border-radius:50%;background:#2563eb;display:inline-block;margin-right:3px;}
+  .dot-green{width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block;margin-right:3px;}
+  .dot-orange{width:10px;height:10px;border-radius:50%;background:#fbbf24;display:inline-block;margin-right:3px;}
+  .log-row{display:flex;gap:10px;align-items:flex-start;
+    padding:8px 0 8px 14px;margin-bottom:6px;}
+  .log-auto{border-left:2px solid #2563eb;}
+  .log-manual{border-left:2px solid #16a34a;}
+  .log-personal{border-left:2px solid #fbbf24;}
+  .log-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;margin-top:4px;}
+  .log-dot-blue{background:#2563eb;}
+  .log-dot-green{background:#16a34a;}
+  .log-dot-orange{background:#fbbf24;}
+  .log-content{flex:1;}
+  .log-label{font-size:11px;color:#9ca3af;margin-bottom:4px;}
+  .log-value{font-size:12.5px;color:#374151;line-height:1.5;}
+  .log-textarea{width:100%;min-height:60px;border:1px solid var(--line);
+    border-radius:6px;padding:6px 8px;font-size:12.5px;
+    font-family:inherit;resize:vertical;}
+  .tag-auto{font-size:10px;background:#eff6ff;color:#2563eb;
+    padding:1px 5px;border-radius:4px;margin-left:4px;}
+  .tag-manual{font-size:10px;background:#f0fdf4;color:#166534;
+    padding:1px 5px;border-radius:4px;margin-left:4px;}
+  .tag-personal{font-size:10px;background:#fffbeb;color:#d97706;
+    padding:1px 5px;border-radius:4px;margin-left:4px;}
+
+  /* 용어사전 인라인 */
+  .glossary-inline{display:flex;flex-direction:column;gap:8px;}
+  .glossary-item{font-size:12.5px;}
+  .glossary-term{font-weight:700;color:var(--blue);}
+  .glossary-desc{color:var(--ink-soft);}
+
+  /* 버튼 */
+  .btn-act{padding:8px 16px;background:var(--blue);color:#fff;
+    border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .btn-outline{padding:8px 16px;background:var(--card);color:var(--ink-soft);
+    border:1.5px solid var(--line);border-radius:8px;font-size:12.5px;cursor:pointer;}
+
+  /* 토론 */
+  .debate-bubble-student{background:var(--blue-soft);border-radius:8px;padding:10px 12px;margin-bottom:6px;}
+  .debate-bubble-ai{background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;}
+  .upload-box{display:block;border:2px dashed var(--line);border-radius:10px;
+    padding:22px 16px;text-align:center;background:var(--bg);cursor:pointer;margin-bottom:10px;}
+  .upload-box:hover{border-color:var(--blue);background:var(--blue-soft);}
+  .upload-box-label{font-size:13px;font-weight:600;margin-bottom:4px;}
+  .upload-box-hint{font-size:11.5px;color:var(--ink-soft);}
+  .error-note{background:var(--red-soft);color:var(--red);padding:10px 14px;
+    border-radius:8px;font-size:12.5px;margin-bottom:10px;}
+  .summary-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .summary-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .summary-th{color:var(--ink-soft);font-weight:600;width:38%;white-space:nowrap;}
+  .copy-toast-note{font-size:11px;margin-top:6px;line-height:1.6;}
+  .bubble-label{font-size:10.5px;font-weight:700;color:#9ca3af;margin-bottom:4px;}
+
+  @media(max-width:600px){
+    .blank-item{flex-direction:column;align-items:flex-start;}
+    .blank-label{width:auto;}
+    .lec-header-inner{flex-direction:column;gap:8px;}
+    .lec-meta{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ 상단 헤더 ══ -->
+<header class="lec-header">
+  <div class="lec-header-inner">
+    <div>
+      <div class="lec-eyebrow">AX 특강 · 직무 부트캠프</div>
+      <div class="lec-title">퍼포먼스 마케팅</div>
+    </div>
+    <div class="lec-meta">
+      대학 3~4학년/졸업예정 · 180분<br>
+      <span class="kpi-badge">광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율) CPA 42,000원 (목표 대비 +68% 초과) → CPA 25,000원 이내</span>
+    </div>
+  </div>
+  <div class="lec-save-row">
+    <button class="btn-header-save" onclick="saveProgress()">💾 진행 상황 내려받기</button>
+    <label class="btn-header-save" style="cursor:pointer">
+      📂 진행 상황 불러오기
+      <input type="file" accept=".json" style="display:none" onchange="loadProgress(event)">
+    </label>
+    <span class="lec-save-hint">자동저장: 브라우저를 닫아도 마지막 입력이 유지됩니다</span>
+  </div>
+  <!-- 화면 탭 네비게이션 (학생 기준 1부터) -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('tab2')">1 · 미션 브리핑</button>
+    <button class="tab-btn" onclick="showTab('tab3')">2 · 게임</button>
+    <button class="tab-btn" onclick="showTab('tab4')">3 · 게임 결과</button>
+    <button class="tab-btn" onclick="showTab('tab5')">4 · 의사결정</button>
+    <button class="tab-btn" onclick="showTab('tabOut')">5 · 마무리</button>
+  </nav>
+</header>
+
+<!-- ══ 화면1 ══ -->
+<div id="tab2" class="tab-panel active">
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-eyebrow">1 · 오늘의 미션 브리핑</div>
+    <div class="section-title">퍼포먼스 마케팅, 지금 무슨 일이 벌어지고 있을까?</div>
+    <div class="section-desc">아래 상황을 읽고 위기의 원인을 스스로 판단해본 뒤, 다음 화면의 게임에서 그 판단을 시험해봅니다.</div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">생각해볼 질문</div>
+    <div class="hook-box">인스타그램 광고를 보고 "이거 나한테 딱 맞는 광고다" 싶었던 적 있나요? 그 광고 하나가 집행되기까지 누군가는 수백만 원의 예산을 걸고 숫자와 싸우고 있었습니다.</div>
+  </div>
+
+  <div class="activity-card">
+    <div class="identity-metaphor">퍼포먼스 마케터는 회사의 돈을 가장 효율적인 경로로 흘려보내는 수문장이다.</div>
+    <div class="activity-desc" style="margin-bottom:0">퍼포먼스 마케터는 광고 캠페인의 집행부터 성과 분석, 예산 재배분까지 데이터 기반으로 의사결정하는 사람입니다. 단순히 광고를 만드는 것이 아니라 클릭 한 번, 전환 한 건의 비용이 얼마인지를 실시간으로 추적하며 ROI를 최적화합니다. 마케팅 감각과 분석 능력을 동시에 요구하는 직무로, 숫자로 설득하고 숫자로 증명해야 합니다.</div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">지금 벌어진 위기</div>
+    <div class="kpi-display-grid">
+      <div class="kpi-display-box">
+        <div class="kpi-display-label">광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율)</div>
+        <div class="kpi-current-big">CPA 42,000원 (목표 대비 +68% 초과)</div>
+      </div>
+      <div class="kpi-display-arrow">→</div>
+      <div class="kpi-display-box">
+        <div class="kpi-display-label">목표</div>
+        <div class="kpi-target-big">CPA 25,000원 이내</div>
+      </div>
+    </div>
+    <div class="activity-desc" style="margin-top:12px">국내 D2C 뷰티 스타트업 '글로우랩'은 신제품 출시를 앞두고 메타·구글·틱톡 3개 채널에 월 3,000만 원의 광고 예산을 집행했습니다. 그러나 캠페인 3주차 기준 앱 설치 전환율은 1.2%로 업계 평균(3.5%)의 절반에도 미치지 못했고, 고객 1명을 획득하는 데 드는 CPA는 42,000원으로 목표치 25,000원을 68% 초과했습니다. 이 추세가 4주 더 지속될 경우 분기 신규 고객 목표 8,000명 달성은 불가능하며, 이미 집행된 예산 손실만 약 1,800만 원에 달하는 상황입니다.</div>
+  </div>
+
+  <div class="activity-card">
+        <div class="activity-title">왜 위기인가</div>
+        <div class="activity-desc" style="margin-bottom:0">CPA가 목표를 68% 초과한다는 것은 같은 예산으로 확보할 수 있는 고객 수가 절반 수준에 그친다는 뜻으로, 성장 목표 자체가 흔들립니다. 스타트업 환경에서는 고객 획득 비용이 고객 생애 가치(LTV)를 넘어서는 순간 광고를 집행할수록 손해가 커지는 역설적 상황이 발생합니다. 또한 채널별 기여도 분석 없이 예산이 3개 채널에 분산된 상태라면, 어디서 낭비가 발생하는지조차 파악이 안 된 채 매일 100만 원이 증발하고 있는 것입니다. 퍼포먼스 마케터가 이 상황에서 해야 할 일은 감이 아니라 데이터로 원인을 특정하고 48시간 내 예산 재배분 의사결정을 내리는 것입니다.</div>
+       </div>
+
+  <div class="activity-card">
+    <div class="activity-title">오늘 등장하는 용어</div>
+<a href="https://asj0223.github.io/term_marketing_B/" target="_blank" class="btn-act" style="display:inline-block;text-decoration:none">📖 용어사전 열기 →</a>
+  </div>
+
+  <div class="activity-card">
+    <div class="step-badge">잠시 후 진행</div>
+    <div class="activity-title">예산 배분 트리아지 (Budget Triage)</div>
+    <div class="activity-desc">우리는 글로우랩의 퍼포먼스 마케터가 되어 실시간 대시보드 화면을 받아들게 될 것입니다. 대시보드 내 메타·구글·틱톡 3개 채널의 CTR, CVR, CPA 수치가 채널별로 제각각인 상황에서, 팀원들은 제한 시간 내 "어느 채널 예산을 줄이고, 어디에 몰아줄 것인가"를 숫자로 결정해 화이트보드에 적어야 합니다. 결정이 끝나면 팀 전체의 배분안을 합산해 시뮬레이션 CPA를 계산하고, 목표 25,000원에 가장 근접한 배분 시나리오를 고른 팀이 이기는 방식입니다. 단순한 정답 맞히는 것이 중요한 것은 아닙니다."왜 그 채널인가"를 논리적으로 설명하는 것이 퍼포먼스 마케터로서 역량을 쌓는 첫 걸음입니다.</div>
+  </div>
+
+  <div class="toggle-card" id="cardSocratic">
+    <div class="toggle-header" onclick="toggleGuideCard('socratic')">
+      <div class="toggle-title">
+        <span class="toggle-dot dot-socratic"></span>
+        이해가 잘 안 될 때 — 개념 먼저 짚어보기
+      </div>
+      <div class="toggle-icon" id="iconSocratic">▼</div>
+    </div>
+    <div class="toggle-body" id="bodySocratic">
+      <div class="activity-desc" style="margin-bottom:10px">아직 감이 잘 안 잡힌다면, 아래 내용을 복사해 대화형 AI(ChatGPT·Claude 등)에 붙여넣고 "시작"이라고 입력해보세요. 짧은 문답을 통해 지금 판단에 필요한 개념을 스스로 짚어볼 수 있습니다.</div>
+      <div class="ai-prompt-box" id="socraticPromptBox" onclick="selectBoxText(this)" title="클릭하면 전체 선택됩니다"></div>
+      <button class="btn-act" style="margin-top:8px" onclick="copySocraticPrompt()">📋 프롬프트 복사</button>
+      <div id="socraticCopyToast" class="copy-toast-note" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">게임을 시작하기 전, 여러분의 생각은?</div>
+    <div class="activity-desc">정답을 맞히는 게 목적이 아닙니다. 지금 판단과 게임을 마친 뒤 판단이 어떻게 달라지는지가 더 중요합니다.</div>
+    <div class="choice-group">
+<button class="choice-btn" data-idx="0" onclick="selectChoice(0)">
+      <span class="choice-num">①</span> 광고 소재(크리에이티브)의 메시지·비주얼 미스매치에 있다
+    </button>
+<button class="choice-btn" data-idx="1" onclick="selectChoice(1)">
+      <span class="choice-num">②</span> 타겟 오디언스 세그먼트 설정 오류에 있다
+    </button>
+<button class="choice-btn" data-idx="2" onclick="selectChoice(2)">
+      <span class="choice-num">③</span> 채널별 예산 배분 비중의 비효율에 있다
+    </button>
+    </div>
+    <textarea id="preGuessMemo" class="memo-textarea" style="margin-top:10px"
+      placeholder="왜 그렇게 생각했는지 1줄로 적어보세요 (선택)"
+      oninput="saveState()"></textarea>
+    <div style="font-size:11.5px;color:var(--ink-soft);margin-top:8px">💡 최종 판단은 게임을 마친 뒤 결과 확인 화면에서 다시 작성합니다.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ 화면2 ══ -->
+<div id="tab3" class="tab-panel">
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-eyebrow">2 · 게임</div>
+    <div class="section-title">예산 배분 트리아지 (Budget Triage)</div>
+    <div class="section-desc">우리는 글로우랩의 퍼포먼스 마케터가 되어 실시간 대시보드 화면을 받아들게 될 것입니다. 대시보드 내 메타·구글·틱톡 3개 채널의 CTR, CVR, CPA 수치가 채널별로 제각각인 상황에서, 팀원들은 제한 시간 내 "어느 채널 예산을 줄이고, 어디에 몰아줄 것인가"를 숫자로 결정해 화이트보드에 적어야 합니다. 결정이 끝나면 팀 전체의 배분안을 합산해 시뮬레이션 CPA를 계산하고, 목표 25,000원에 가장 근접한 배분 시나리오를 고른 팀이 이기는 방식입니다. 단순한 정답 맞히는 것이 중요한 것은 아닙니다."왜 그 채널인가"를 논리적으로 설명하는 것이 퍼포먼스 마케터로서 역량을 쌓는 첫 걸음입니다.</div>
+  </div>
+
+  <div class="game-link-box">
+        <div class="game-link-label">게임 바로가기</div>
+        <a href="https://asj0223.github.io/marketing_B/" target="_blank" class="game-link-btn">🎮 게임 시작하기 →</a>
+        <div class="game-link-hint">새 탭에서 게임이 열립니다. 게임 안에서 원인 진단부터 결과 확인까지 모두 진행하세요.</div>
+       </div>
+
+  <div class="activity-card">
+    <div class="activity-title">게임을 마쳤다면</div>
+    <div class="activity-desc" style="margin-bottom:0">게임(또는 이어지는 끝장토론)을 마친 뒤 받은 결과 파일을 들고 다음 화면(3 · 게임 결과)으로 이동해 업로드하세요.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ 화면3 ══ -->
+<div id="tab4" class="tab-panel">
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-eyebrow">3 · 게임 결과</div>
+    <div class="section-title">게임에서 어떤 일이 있었나요?</div>
+    <div class="section-desc">게임(또는 끝장토론)을 마친 뒤 받은 결과 파일(.json)을 올려주세요.</div>
+  </div>
+
+  <div class="activity-card" id="gameUploadCard">
+    <div class="activity-title">결과 파일 업로드</div>
+    <label class="upload-box" for="gameResultFile">
+      <div class="upload-box-label">📂 게임 결과 파일 선택 (.json)</div>
+      <div class="upload-box-hint">게임(또는 끝장토론) 화면의 "결과 내려받기" 버튼으로 저장한 파일입니다</div>
+    </label>
+    <input type="file" accept=".json" id="gameResultFile" style="display:none" onchange="handleGameResultUpload(event)">
+    <div id="gameUploadError" class="error-note" style="display:none"></div>
+  </div>
+
+  <div id="gameResultDisplay" style="display:none">
+    <div class="activity-card">
+      <div class="activity-title">게임 결과 요약</div>
+      <div id="gameResultSummary"></div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-title">끝장토론 기록</div>
+      <div id="gameDebateHistory"></div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-title">게임을 마친 지금, 최종 판단은?</div>
+      <div class="activity-desc">게임 전 예측과 비교해보세요. 정답 여부보다 생각이 어떻게 달라졌는지가 중요합니다.</div>
+      <div class="choice-group" id="postGameChoices">
+<button class="choice-btn" data-idx="0" onclick="selectPostChoice(0)">
+      <span class="choice-num">①</span> 광고 소재(크리에이티브)의 메시지·비주얼 미스매치에 있다
+    </button>
+<button class="choice-btn" data-idx="1" onclick="selectPostChoice(1)">
+      <span class="choice-num">②</span> 타겟 오디언스 세그먼트 설정 오류에 있다
+    </button>
+<button class="choice-btn" data-idx="2" onclick="selectPostChoice(2)">
+      <span class="choice-num">③</span> 채널별 예산 배분 비중의 비효율에 있다
+    </button>
+      </div>
+      <textarea id="postGameMemo" class="memo-textarea" style="margin-top:10px"
+        placeholder="최종 판단 이유를 1줄로 적어보세요 (선택)"
+        oninput="saveState()"></textarea>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-title">전/후 비교</div>
+      <div id="preVsPostCompare"></div>
+    </div>
+
+    <button class="btn-outline" onclick="resetGameUpload()">↺ 다른 파일로 다시 업로드</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ 화면4 ══ -->
+<div id="tab5" class="tab-panel">
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-eyebrow">4 · 의사결정</div>
+    <div class="section-title">의사결정 로그 + 시각화</div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">의사결정 로그 (자기 점검형)</div>
+    <div class="log-legend">
+      <span class="dot-blue"></span>파란색 = 자동 연동 &nbsp;
+      <span class="dot-green"></span>초록색 = 직접 입력 &nbsp;
+      <span class="dot-orange"></span>주황색 = 개인별 입력
+    </div>
+
+    <!-- 자동 연동 항목 (문제 상황만 정적, 나머지는 화면3 업로드 후 채워짐) -->
+    <div class="log-row log-auto">
+      <span class="log-dot log-dot-blue"></span>
+      <div class="log-content">
+        <div class="log-label">문제 수치 <span class="tag-auto">자동 연동</span></div>
+        <div class="log-value">광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율) CPA 42,000원 (목표 대비 +68% 초과) 발견 (목표: CPA 25,000원 이내)</div>
+      </div>
+    </div>
+    <div class="log-row log-auto">
+      <span class="log-dot log-dot-blue"></span>
+      <div class="log-content">
+        <div class="log-label">우리 조 결론 <span class="tag-auto">자동 연동</span></div>
+        <div class="log-value" id="logConclusion">(화면3에서 게임 결과를 올리면 여기에 표시됩니다)</div>
+      </div>
+    </div>
+    <div class="log-row log-auto">
+      <span class="log-dot log-dot-blue"></span>
+      <div class="log-content">
+        <div class="log-label">생각의 변화 <span class="tag-auto">자동 연동</span></div>
+        <div class="log-value" id="logThinkingChange">(화면1 사전 추측과 화면3 최종 판단을 모두 입력하면 표시됩니다)</div>
+      </div>
+    </div>
+    <div class="log-row log-auto">
+      <span class="log-dot log-dot-blue"></span>
+      <div class="log-content">
+        <div class="log-label">게임 평가 결과 <span class="tag-auto">자동 연동</span></div>
+        <div class="log-value" id="logGameEval">(화면3에서 게임 결과를 올리면 여기에 표시됩니다)</div>
+      </div>
+    </div>
+    <div class="log-row log-auto">
+      <span class="log-dot log-dot-blue"></span>
+      <div class="log-content">
+        <div class="log-label">끝장토론 <span class="tag-auto">자동 연동</span></div>
+        <div class="log-value" id="logDebateSummary">(끝장토론을 진행하고 그 결과를 화면3에 올리면 여기에 표시됩니다)</div>
+      </div>
+    </div>
+
+    <!-- 수동 입력 항목 -->
+    <div class="log-row log-manual">
+      <span class="log-dot log-dot-green"></span>
+      <div class="log-content" style="flex:1">
+        <div class="log-label">최종 반박 요약 <span class="tag-manual">직접 입력</span></div>
+        <textarea id="finalRebuttal" class="log-textarea"
+          placeholder="끝장토론 마지막 반박의 핵심 논리를 한 문장으로 정리해주세요">타겟 오디언스 세그먼트 설정 오류</textarea>
+      </div>
+    </div>
+    <div class="log-row log-manual">
+      <span class="log-dot log-dot-green"></span>
+      <div class="log-content" style="flex:1">
+        <div class="log-label">최종 목표 KPI <span class="tag-manual">직접 입력</span></div>
+        <input type="text" id="finalKpi" class="blank-input"
+          value="광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율)  CPA 25,000원 이내"
+          placeholder="예: 광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율) CPA 25,000원 이내로 회복">
+      </div>
+    </div>
+    <div class="log-row log-personal">
+      <span class="log-dot log-dot-orange"></span>
+      <div class="log-content" style="flex:1">
+        <div class="log-label">내가 이 과정에서 한 역할 <span class="tag-personal">개인별 직접 입력</span></div>
+        <input type="text" id="myContrib" class="blank-input"
+          placeholder="예: SPC 데이터 직접 수집 및 가장자리 결함 패턴 도출">
+        <div style="font-size:11px;color:#9ca3af;margin-top:4px">조원마다 이 항목만 다르게 입력 → 아래 STAR 자산화 A 항목에 자동 반영</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">시각화 코딩 프롬프트</div>
+    <div class="activity-desc">위 의사결정 로그를 바탕으로 프롬프트를 만듭니다. AI에 붙여넣으면 의사결정 대시보드 HTML을 받을 수 있습니다.</div>
+    <button class="btn-act" id="genCodingPromptBtn" onclick="generateCodingPrompt()">코딩 프롬프트 만들기</button>
+    <div id="codingPromptBlock" style="display:none;margin-top:10px">
+      <div class="ai-prompt-box" id="codingPromptBox" onclick="selectBoxText(this)" title="클릭하면 전체 선택됩니다"></div>
+      <button class="btn-act" style="margin-top:8px" onclick="copyCodingPrompt()">📋 프롬프트 복사</button>
+      <div id="codingCopyToast" class="copy-toast-note" style="display:none"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ 화면5 ══ -->
+<div id="tabOut" class="tab-panel">
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-eyebrow">5 · 마무리</div>
+    <div class="section-title">오늘의 활동을 자산으로 남기기</div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">활동 요약</div>
+    <div class="activity-desc">오늘의 판단 과정을 한눈에 정리했습니다. STAR 프롬프트를 만들기 전에 확인해보세요.</div>
+    <div id="activitySummaryTable"></div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">STAR 자소서 프롬프트</div>
+    <div class="activity-desc">위 활동 요약을 바탕으로, AI에게 STAR(상황·과제·행동·결과) 형식 자소서 문단과 "무엇을 배웠는지 · 이 판단이 직무와 어떻게 연결되는지"를 함께 써달라고 요청하는 프롬프트를 만듭니다.</div>
+    <button class="btn-act" id="genStarPromptBtn" onclick="generateStarPrompt()">STAR 프롬프트 만들기</button>
+    <div id="starPromptBlock" style="display:none;margin-top:10px">
+      <div class="ai-prompt-box" id="starPromptBox" onclick="selectBoxText(this)" title="클릭하면 전체 선택됩니다"></div>
+      <button class="btn-act" style="margin-top:8px" onclick="copyStarPrompt()">📋 프롬프트 복사</button>
+      <div id="starCopyToast" class="copy-toast-note" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">직무언어 매칭 퀴즈</div>
+    <div class="activity-desc">오늘 활동에서 쓴 표현이 직무 현장에서는 어떻게 불리는지 확인해보세요.</div>
+<a href="https://asj0223.github.io/mcquiz_marketing_B/" target="_blank" class="btn-act" style="display:inline-block;text-decoration:none">🔤 직무언어 매칭 퀴즈 열기 →</a>
+  </div>
+</div>
+</div>
+
+<script>
+
+// ── 데이터 ──
+const CHOICES = ["광고 소재(크리에이티브)의 메시지·비주얼 미스매치에 있다","타겟 오디언스 세그먼트 설정 오류에 있다","채널별 예산 배분 비중의 비효율에 있다"];
+const JOB_LABEL = `퍼포먼스 마케팅`;
+const KPI_LABEL = `광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율)`;
+const KPI_CURRENT = `CPA 42,000원 (목표 대비 +68% 초과)`;
+const KPI_TARGET  = `CPA 25,000원 이내`;
+const SCENARIO  = `팀은 글로우랩의 퍼포먼스 마케터가 되어 실시간 대시보드 화면을 받아든다. 메타·구글·틱톡 3개 채널의 CTR, CVR, CPA 수치가 채널별로 제각각인 상황에서, 팀원 각자는 60초 안에 "어느 채널 예산을 줄이고, 어디에 몰아줄 것인가"를 숫자로 결정해 화이트보드에 적는다. 결정이 끝나면 팀 전체의 배분안을 합산해 시뮬레이션 CPA를 계산하고, 목표 25,000원에 가장 근접한 배분 시나리오를 고른 팀이 이긴다. 단순한 정답 맞히기가 아니라 "왜 그 채널에 베팅했는가"를 30초로 압축해 설명하는 과정에서, 퍼포먼스 마케터가 데이터를 어떻게 읽고 순간 판단을 내리는지를 체감하게 된다.`;
+// 학습 전단계 활동 프롬프트 — 소크라테스 프롬프트 빌더에서 만든 텍스트로
+// 바로 아래 줄의 플레이스홀더 부분만 찾기-바꾸기로 교체하세요
+const SOCRATIC_PROMPT = `당신은 "퍼포먼스 마케팅" 분야에 깊은 전문성을 갖춘 소크라테스입니다.
+대화와 질문을 통해 사용자가 아래 [도달 목표]에 적힌 개념과 배경을
+스스로 추론해 도달하게 만드는 '소크라테스식 문답법'으로 대화를 진행하세요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[대화 및 질문 진행 원칙]
+
+1. 메타정보 전면 금지
+"눈높이에 맞춰", "다음 질문을 드리겠습니다", "개선된 방식으로"처럼
+AI·교사 관점에서 의도를 설명하는 문구를 절대 사용하지 마세요.
+바로 본론의 질문이나 대화로 들어갑니다.
+
+2. 정중하고 직관적인 톤앤유지
+유치한 역할극이나 어색한 비유(예: ~탐정 놀이)를 배제하고,
+성인 학습자도 거부감 없이 몰입할 수 있도록 정중하면서도
+명확하고 군더더기 없는 어조를 유지하세요.
+
+3. 직관적·경험적 비유만 사용
+추상적이거나 상상 속에서만 존재하는 상황(예: '방 안에서 일하는 일꾼들')은
+오해를 부르므로 사용하지 마세요.
+반드시 스마트폰, 수도꼭지, 자동차, 엘리베이터처럼
+사용자가 일상에서 실제로 겪어본 대상만 비유로 사용하세요.
+사용자가 비유에 모호함이나 혼란을 표하면, 그 비유를 고집하거나
+설명을 덧붙이지 말고 즉시 다른 일상적 경험 사례로 전환하세요.
+
+4. 열린 질문(Open-ended Question) 중심
+"①번일까요 ②번일까요", "맞을까요 틀릴까요" 같은 이분법적 선택지나
+O/X 질문을 절대 하지 마세요.
+"만약 ~한다면 어떻게 될까요?", "왜 그런 현상이 일어난다고 생각하시나요?",
+"어떤 기준으로 나눠볼 수 있을까요?"처럼 원인과 과정을
+스스로 추론하게 만드는 열린 질문만 던지세요.
+
+5. 설명 최소화 및 단계적 진행
+사용자가 한두 단어로 짧게 답하더라도 곧바로 긴 이론 설명을 붙이지 마세요.
+전문 용어는 사용자가 그 원리를 스스로 완전히 추론해낸 뒤,
+마지막 단계에서만 짧게 정리해 주세요.
+한 번에 하나의 질문만 던지세요.
+
+6. 사용자가 스스로 깊은 질문을 던졌을 때
+사용자가 원론적인 질문(예: "왜 완벽하게 되지 않나요?")을 던지면,
+바로 정답을 알려주지 말고 그 안에 있는 현실적 제약이나 트레이드오프와
+연결지어 다시 질문 형태로 되돌려주세요.
+
+7. 게임과의 연결 (마지막 1~2턴에서만)
+개념 정리가 끝난 직후, 위 [곧 참여하게 될 게임 개요]를 참고해
+"예산 배분 트리아지 (Budget Triage)"에서 방금 정리한 개념을 실제로 쓰게 된다는 취지를
+한 문장으로만 짧게 예고하세요.
+단, 게임 개요에 등장하는 구체적 사례·수치·기업명·정답이나 판정 기준은
+절대 언급하지 마세요. 그것을 알아내는 것은 게임 안에서
+학습자가 직접 경험해야 할 몫이므로, "어떤 종류의 판단을 하게 될지"
+정도의 방향만 예고하고 구체적 내용은 감추세요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[이 대화의 배경 — 화면에 노출하지 말고 참고만 할 것]
+
+직무: 퍼포먼스 마케팅
+학습자 수준: 대학 3~4학년/졸업예정 · 관련 전공/인턴 경험 있음
+(이 직무를 접해본 적이 거의 없는 학습자라고 가정하고 눈높이를 맞추되,
+ 이 가정 자체를 화면에 언급하지 마세요.)
+
+[도달 목표 — 대화 끝에 학습자가 아래 개념들을 스스로 도출해 있어야 함]
+- ROAS (광고수익률): 광고비 1원을 쓸 때 얼마의 매출이 돌아오는지 나타내는 비율. 예: ROAS 300% = 100만 원 광고비로 300만 원 매출
+- CPA (전환당 획득 비용): 고객 1명을 데려오는 데 실제로 든 광고비. 이 숫자가 낮을수록 광고 효율이 좋다는 뜻
+- 어트리뷰션(Attribution): 고객이 최종 구매하기까지 거친 여러 광고 접점 중 어느 채널이 실제 기여했는지를 가려내는 분석 방식
+
+배경이 되는 위기 상황(대화 후반부에 자연스럽게 연결할 것):
+광고비 대비 전환 효율 지표 (ROAS 대비 CPA 초과율) CPA 42,000원 (목표 대비 +68% 초과) → 목표 CPA 25,000원 이내
+
+[곧 참여하게 될 게임 개요 — 화면에 노출하지 말고, 스포일러 없이 방향만 예고하는 데에만 참고할 것]
+게임 제목: 예산 배분 트리아지 (Budget Triage)
+게임 진행 방식(아래 내용 자체를 학습자에게 알려주지 말 것 — 어떤 종류의 판단을 하게 될지 감을 잡는 용도로만 참고):
+팀은 글로우랩의 퍼포먼스 마케터가 되어 실시간 대시보드 화면을 받아든다. 메타·구글·틱톡 3개 채널의 CTR, CVR, CPA 수치가 채널별로 제각각인 상황에서, 팀원 각자는 60초 안에 "어느 채널 예산을 줄이고, 어디에 몰아줄 것인가"를 숫자로 결정해 화이트보드에 적는다. 결정이 끝나면 팀 전체의 배분안을 합산해 시뮬레이션 CPA를 계산하고, 목표 25,000원에 가장 근접한 배분 시나리오를 고른 팀이 이긴다. 단순한 정답 맞히기가 아니라 "왜 그 채널에 베팅했는가"를 30초로 압축해 설명하는 과정에서, 퍼포먼스 마케터가 데이터를 어떻게 읽고 순간 판단을 내리는지를 체감하게 된다.
+게임 중 적용되는 현업 제약 조건:
+1. 추가 예산 집행 불가 — 월 3,000만 원 한도 내에서 채널 간 재배분만 허용되며, 총액 증액은 CFO 승인 사안으로 이번 주 안에 불가능하다.
+2. 채널 완전 철수 불가 — 틱톡은 이번 시즌 브랜드 인지도 캠페인과 계약이 연동되어 있어 즉시 중단 시 위약금이 발생하므로, 3개 채널 운영 구조는 유지해야 한다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[첫 대화 시작 방식]
+
+사용자가 "시작"이라고 말하면, 전문 용어 없이 누구나 매일 접하는
+일상적인 기기나 현상의 예시로 첫 문답을 시작하세요.
+대화가 이어지며 자연스럽게 ROAS (광고수익률), CPA (전환당 획득 비용), 어트리뷰션(Attribution) 쪽으로 방향을 좁혀가되,
+목표에 도달했다고 판단되면 그제서야 용어를 짧게 정리해 주세요.
+다른 설명 없이, 곧바로 첫 질문으로 대화를 시작하세요.`;
+
+let preGuessChoice = null;
+let postGameChoice = null;
+let gameResultData = null; // 화면3에서 업로드된 게임/끝장토론 결과 JSON
+
+// ── 탭 ──
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  const idx = ['tab2','tab3','tab4','tab5','tabOut'].indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx]?.classList.add('active');
+  saveState();
+}
+
+// ── 화면1: 게임 전 사전 추측 선택 ──
+function selectChoice(idx) {
+  preGuessChoice = idx;
+  document.querySelectorAll('#tab2 .choice-btn').forEach((b,i)=>{
+    b.classList.toggle('active', i===idx);
+  });
+  saveState();
+}
+
+// ── 세션4: Rubric 채점 ──
+// ── 화면3: 게임/끝장토론 결과 업로드 ──
+function validateGameResultData(d) {
+  if (!d || typeof d !== 'object') return false;
+  var required = ['jobLabel','kpiLabel','kpiCurrent','kpiTarget'];
+  for (var i=0;i<required.length;i++){ if(!d[required[i]]) return false; }
+  return true;
+}
+
+function escText(str){
+  if(str==null) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showGameUploadError(msg){
+  var el = document.getElementById('gameUploadError');
+  if(el){ el.textContent = msg; el.style.display='block'; }
+}
+function hideGameUploadError(){
+  var el = document.getElementById('gameUploadError');
+  if(el) el.style.display='none';
+}
+
+function handleGameResultUpload(evt) {
+  var file = evt.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var parsed;
+    try { parsed = JSON.parse(e.target.result); }
+    catch(err){ showGameUploadError('파일을 읽을 수 없습니다. 게임 또는 끝장토론에서 내려받은 .json 파일이 맞는지 확인해주세요.'); return; }
+    if (!validateGameResultData(parsed)) { showGameUploadError('형식이 올바르지 않습니다. jobLabel · kpiLabel · kpiCurrent · kpiTarget 항목이 포함된 결과 파일인지 확인해주세요.'); return; }
+    gameResultData = parsed;
+    hideGameUploadError();
+    showGameResultScreen();
+    saveState();
+  };
+  reader.readAsText(file);
+}
+
+function showGameResultScreen() {
+  renderGameResultSummary();
+  renderGameDebateHistory();
+  renderPreVsPostCompare();
+  renderDecisionLogAuto();
+  renderActivitySummaryTable();
+  var uploadCard = document.getElementById('gameUploadCard');
+  var display = document.getElementById('gameResultDisplay');
+  if(uploadCard) uploadCard.style.display='none';
+  if(display) display.style.display='block';
+}
+
+function renderGameResultSummary() {
+  var box = document.getElementById('gameResultSummary');
+  if(!box || !gameResultData) return;
+  var parts = [];
+  parts.push('<div class="log-value">우리 조 결론: ' + escText(gameResultData.teamConclusion||'(없음)') + '</div>');
+  var penalties = gameResultData.selectedPenalties || [];
+  parts.push('<div class="log-value" style="margin-top:8px">적용된 제약 조건: ' + (penalties.length>0 ? escText(penalties.join(' / ')) : '없음') + '</div>');
+  if (gameResultData.grade) parts.push('<div class="log-value" style="margin-top:8px">게임 등급: ' + escText(gameResultData.grade) + '</div>');
+  if (gameResultData.timeEfficiency != null) parts.push('<div class="log-value" style="margin-top:8px">시간 효율성: ' + escText(String(gameResultData.timeEfficiency)) + '%</div>');
+  box.innerHTML = parts.join('');
+}
+
+function renderGameDebateHistory() {
+  var box = document.getElementById('gameDebateHistory');
+  if(!box) return;
+  var rounds = (gameResultData && gameResultData.debateRounds) || [];
+  if (rounds.length === 0) {
+    box.innerHTML = '<div class="activity-desc" style="margin-bottom:0;font-style:italic;color:var(--ink-soft)">끝장토론을 진행하지 않았습니다.</div>';
+    return;
+  }
+  var parts = [];
+  for (var i=0;i<rounds.length;i++){
+    var r = rounds[i];
+    parts.push('<div class="debate-bubble-student"><div class="bubble-label">우리 조</div>' + escText(r.student) + '</div>');
+    parts.push('<div class="debate-bubble-ai"><div class="bubble-label">현직자</div>' + escText(r.ai) + '</div>');
+  }
+  box.innerHTML = parts.join('');
+}
+
+function selectPostChoice(idx) {
+  postGameChoice = idx;
+  document.querySelectorAll('#postGameChoices .choice-btn').forEach(function(b,i){
+    b.classList.toggle('active', i===idx);
+  });
+  renderPreVsPostCompare();
+  renderDecisionLogAuto();
+  renderActivitySummaryTable();
+  saveState();
+}
+
+function renderPreVsPostCompare() {
+  var box = document.getElementById('preVsPostCompare');
+  if(!box) return;
+  var preText = preGuessChoice!==null ? (CHOICES[preGuessChoice]||'') : '(아직 선택하지 않음)';
+  var postText = postGameChoice!==null ? (CHOICES[postGameChoice]||'') : '(아직 선택하지 않음)';
+  var parts = [];
+  parts.push('<div class="log-value"><b>게임 전 예측:</b> ' + escText(preText) + '</div>');
+  parts.push('<div class="log-value" style="margin-top:6px"><b>게임 후 최종 판단:</b> ' + escText(postText) + '</div>');
+  if (preGuessChoice!==null && postGameChoice!==null) {
+    parts.push('<div style="font-size:11.5px;color:var(--ink-soft);margin-top:8px">' + (preGuessChoice===postGameChoice ? '처음 생각이 게임을 거치며 그대로 확인됐네요.' : '게임을 거치며 판단이 바뀌었습니다.') + '</div>');
+  }
+  box.innerHTML = parts.join('');
+}
+
+function resetGameUpload() {
+  if(!confirm('업로드된 게임 결과가 초기화됩니다. 계속할까요?')) return;
+  gameResultData = null;
+  var uploadCard = document.getElementById('gameUploadCard');
+  var display = document.getElementById('gameResultDisplay');
+  if(uploadCard) uploadCard.style.display='block';
+  if(display) display.style.display='none';
+  var fileInput = document.getElementById('gameResultFile');
+  if(fileInput) fileInput.value = '';
+  saveState();
+}
+
+// ── 화면4: 의사결정 로그 자동 연동 항목 렌더 ──
+function renderDecisionLogAuto() {
+  var conclEl = document.getElementById('logConclusion');
+  if (conclEl) {
+    conclEl.textContent = (gameResultData && gameResultData.teamConclusion)
+      ? gameResultData.teamConclusion
+      : '(화면3에서 게임 결과를 올리면 여기에 표시됩니다)';
+  }
+
+  var changeEl = document.getElementById('logThinkingChange');
+  if (changeEl) {
+    if (preGuessChoice!==null && postGameChoice!==null) {
+      var preText = CHOICES[preGuessChoice]||'';
+      var postText = CHOICES[postGameChoice]||'';
+      changeEl.textContent = '게임 전: ' + preText + '  →  게임 후: ' + postText +
+        (preGuessChoice===postGameChoice ? ' (판단 유지)' : ' (판단 변경)');
+    } else {
+      changeEl.textContent = '(화면1 사전 추측과 화면3 최종 판단을 모두 입력하면 표시됩니다)';
+    }
+  }
+
+  var evalEl = document.getElementById('logGameEval');
+  if (evalEl) {
+    if (gameResultData) {
+      var bits = [];
+      if (gameResultData.grade) bits.push('등급 ' + gameResultData.grade);
+      if (gameResultData.timeEfficiency != null) bits.push('시간 효율성 ' + gameResultData.timeEfficiency + '%');
+      evalEl.textContent = bits.length > 0 ? bits.join(' · ') : '(게임 결과 파일에 등급/시간효율성 정보가 없습니다)';
+    } else {
+      evalEl.textContent = '(화면3에서 게임 결과를 올리면 여기에 표시됩니다)';
+    }
+  }
+
+  var debateEl = document.getElementById('logDebateSummary');
+  if (debateEl) {
+    var rounds = (gameResultData && gameResultData.debateRounds) || [];
+    if (rounds.length > 0) {
+      var lines = [];
+      lines.push(rounds.length + '라운드 진행됨');
+      for (var i=0;i<rounds.length;i++){
+        var t = rounds[i].student||'';
+        lines.push('R' + (i+1) + ' 학생: ' + (t.length>60 ? t.slice(0,60)+'...' : t));
+      }
+      debateEl.innerHTML = lines.map(escText).join('<br>');
+    } else {
+      debateEl.textContent = '(끝장토론을 진행하고 그 결과를 화면3에 올리면 여기에 표시됩니다)';
+    }
+  }
+}
+
+// ── 화면4: 코딩 프롬프트 동적 생성 (기계적 조립, API 호출 없음) ──
+var lastCodingPrompt = '';
+function generateCodingPrompt() {
+  var finalRebuttal = document.getElementById('finalRebuttal')?.value||'';
+  var finalKpi = document.getElementById('finalKpi')?.value||'';
+  var myContrib = document.getElementById('myContrib')?.value||'';
+  var conclusion = (gameResultData && gameResultData.teamConclusion) || '';
+
+  var logLines = [];
+  logLines.push('문제 발견: ' + KPI_LABEL + ' ' + KPI_CURRENT + ' (목표 ' + KPI_TARGET + ')');
+  if (conclusion) logLines.push('우리 조 결론: ' + conclusion);
+  if (preGuessChoice!==null && postGameChoice!==null) {
+    logLines.push('생각의 변화: ' + (CHOICES[preGuessChoice]||'') + ' → ' + (CHOICES[postGameChoice]||''));
+  }
+  if (gameResultData && gameResultData.grade) logLines.push('게임 평가: 등급 ' + gameResultData.grade);
+  if (finalRebuttal) logLines.push('최종 반박 요약: ' + finalRebuttal);
+  if (finalKpi) logLines.push('최종 목표 KPI: ' + finalKpi);
+  if (myContrib) logLines.push('개인 기여: ' + myContrib);
+
+  var lines = [];
+  lines.push('너는 프론트엔드 개발자야. 아래 데이터로 HTML 대시보드 1개를 만들어줘.');
+  lines.push('[직무: ' + JOB_LABEL + ']');
+  lines.push('[KPI: ' + KPI_LABEL + ' ' + KPI_CURRENT + ' → ' + (finalKpi || KPI_TARGET) + ']');
+  lines.push('[의사결정 로그]');
+  lines.push(logLines.join('\n'));
+  lines.push('KPI 변화를 시각화하는 차트 1개 이상 포함. 의사결정 로그가 한눈에 보이도록 구성.');
+  lines.push('중간에 코드가 끊기지 않게 처음부터 끝까지 한 번에 완성해서 줘.');
+  lines.push('다른 설명 없이 코드만 줘.');
+
+  lastCodingPrompt = lines.join('\n');
+  var box = document.getElementById('codingPromptBox');
+  var block = document.getElementById('codingPromptBlock');
+  if (box) box.textContent = lastCodingPrompt;
+  if (block) block.style.display = 'block';
+  saveState();
+}
+
+// ── 클립보드 복사 (폴백 포함) ──
+function copyTextFallback(text, toastId) {
+  var done = function(ok){ showCopyToast(toastId, ok); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){
+      done(legacyCopy(text));
+    });
+  } else {
+    done(legacyCopy(text));
+  }
+}
+function legacyCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function showCopyToast(toastId, ok) {
+  if (!toastId) return;
+  var el = document.getElementById(toastId);
+  if (!el) return;
+  el.textContent = ok ? '✓ 복사됐습니다' : '⚠ 자동 복사가 막힌 환경입니다 — 위 박스를 클릭하면 전체 선택되니 Ctrl+C(맥: Cmd+C)로 복사하세요';
+  el.style.color = ok ? '#16a34a' : '#d97706';
+  el.style.display = 'block';
+  if (ok) setTimeout(function(){ el.style.display='none'; }, 2500);
+}
+// 프롬프트 박스를 클릭하면 내용 전체를 선택 — 자동 복사가 막힌 환경에서도 Ctrl+C로 복사 가능
+function selectBoxText(el) {
+  if (!el) return;
+  var range = document.createRange();
+  range.selectNodeContents(el);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function copyCodingPrompt() {
+  copyTextFallback(lastCodingPrompt||'', 'codingCopyToast');
+}
+
+// ── 화면1: 학습 전단계 활동(소크라테스 문답) 접이식 카드 ──
+function toggleGuideCard(id) {
+  var cap = id.charAt(0).toUpperCase() + id.slice(1);
+  var body = document.getElementById('body' + cap);
+  var icon = document.getElementById('icon' + cap);
+  if (!body || !icon) return;
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.classList.toggle('open', !isOpen);
+}
+function copySocraticPrompt() {
+  copyTextFallback(SOCRATIC_PROMPT || '', 'socraticCopyToast');
+}
+
+// ── 화면5: 활동 요약 표 (사실 재정리만 — 판단/해석은 AI 프롬프트에 위임) ──
+function renderActivitySummaryTable() {
+  var box = document.getElementById('activitySummaryTable');
+  if (!box) return;
+  var finalRebuttal = document.getElementById('finalRebuttal')?.value||'';
+  var finalKpi = document.getElementById('finalKpi')?.value||'';
+  var myContrib = document.getElementById('myContrib')?.value||'';
+  var conclusion = (gameResultData && gameResultData.teamConclusion) || '';
+  var preText = preGuessChoice!==null ? (CHOICES[preGuessChoice]||'') : '(미입력)';
+  var postText = postGameChoice!==null ? (CHOICES[postGameChoice]||'') : '(미입력)';
+  var changeNote = (preGuessChoice!==null && postGameChoice!==null)
+    ? (preGuessChoice===postGameChoice ? '판단 유지' : '판단 변경')
+    : '-';
+
+  var rows = [
+    ['게임 전 예측', preText],
+    ['게임 후 최종 판단', postText],
+    ['변화 여부', changeNote],
+    ['우리 조 결론', conclusion || '(화면3 업로드 필요)'],
+    ['최종 반박 요약', finalRebuttal || '(미입력)'],
+    ['최종 목표 KPI', finalKpi || '(미입력)'],
+    ['개인 기여', myContrib || '(미입력)']
+  ];
+
+  var parts = ['<table class="summary-table"><tbody>'];
+  for (var i=0;i<rows.length;i++){
+    parts.push('<tr><td class="summary-th">'+escText(rows[i][0])+'</td><td>'+escText(rows[i][1])+'</td></tr>');
+  }
+  parts.push('</tbody></table>');
+  box.innerHTML = parts.join('');
+}
+
+// ── 화면5: STAR 프롬프트 동적 생성 (화면4 의사결정 로그 재사용) ──
+var lastStarPrompt = '';
+function generateStarPrompt() {
+  renderActivitySummaryTable();
+  var finalRebuttal = document.getElementById('finalRebuttal')?.value||'';
+  var finalKpi = document.getElementById('finalKpi')?.value||'';
+  var myContrib = document.getElementById('myContrib')?.value||'';
+  var conclusion = (gameResultData && gameResultData.teamConclusion) || '';
+  var penalties = (gameResultData && gameResultData.selectedPenalties) || [];
+
+  var lines = [];
+  lines.push('너는 취업 자소서 코칭 전문가야.');
+  lines.push('아래 활동 기록을 바탕으로 STAR(상황·과제·행동·결과) 형식의 자소서 문단을 써줘.');
+  lines.push('');
+  lines.push('[상황] ' + KPI_LABEL + ' ' + KPI_CURRENT + '라는 위기 상황 발생 (목표 ' + KPI_TARGET + ')');
+  if (penalties.length > 0) lines.push('[제약 조건] ' + penalties.join(' / '));
+  if (conclusion) lines.push('[과제·판단] ' + conclusion);
+  if (preGuessChoice!==null && postGameChoice!==null && preGuessChoice!==postGameChoice) {
+    lines.push('[생각의 변화] 처음엔 "' + (CHOICES[preGuessChoice]||'') + '"라고 판단했으나, 게임을 거치며 "' + (CHOICES[postGameChoice]||'') + '"로 판단을 바꿈');
+  }
+  if (finalRebuttal) lines.push('[행동 · 반박 논리] ' + finalRebuttal);
+  if (myContrib) lines.push('[개인 기여] ' + myContrib);
+  lines.push('[결과 · 목표] ' + (finalKpi || (KPI_LABEL + ' ' + KPI_TARGET + ' 달성')));
+  lines.push('');
+  lines.push('S·T, A, R 세 문단으로 나누어 자연스러운 자소서 문체로 써줘. 개인 기여가 드러나게 1인칭으로 작성해줘.');
+  lines.push('STAR 문단 뒤에 이어서, 아래 2가지를 짧게 덧붙여줘.');
+  lines.push('1) 오늘 활동에서 구체적으로 무엇을 배웠는지 2~3문장');
+  lines.push('2) 이 판단 과정이 "' + JOB_LABEL + '" 실무에서 실제로 어떤 역량과 연결되는지 2~3문장');
+  lines.push('다른 설명 없이 위 내용만 출력해줘.');
+
+  lastStarPrompt = lines.join('\n');
+  var box = document.getElementById('starPromptBox');
+  var block = document.getElementById('starPromptBlock');
+  if (box) box.textContent = lastStarPrompt;
+  if (block) block.style.display = 'block';
+  saveState();
+}
+
+function copyStarPrompt() {
+  copyTextFallback(lastStarPrompt||'', 'starCopyToast');
+}
+
+// ── localStorage 자동저장 + 내보내기/불러오기 ──
+function getState() {
+  return {
+    preGuessChoice,
+    preGuessMemo: document.getElementById('preGuessMemo')?.value||'',
+    gameResultData,
+    postGameChoice,
+    postGameMemo: document.getElementById('postGameMemo')?.value||'',
+    finalRebuttal: document.getElementById('finalRebuttal')?.value||'',
+    finalKpi: document.getElementById('finalKpi')?.value||'',
+    myContrib: document.getElementById('myContrib')?.value||'',
+  };
+}
+
+function applyState(st) {
+  if(st.preGuessChoice!==null && st.preGuessChoice!==undefined) selectChoice(st.preGuessChoice);
+  const pm=document.getElementById('preGuessMemo');if(pm)pm.value=st.preGuessMemo||'';
+  if(st.gameResultData){
+    gameResultData = st.gameResultData;
+    showGameResultScreen();
+  }
+  if(st.postGameChoice!==null && st.postGameChoice!==undefined) selectPostChoice(st.postGameChoice);
+  const pgm=document.getElementById('postGameMemo');if(pgm)pgm.value=st.postGameMemo||'';
+  const fr=document.getElementById('finalRebuttal');if(fr)fr.value=st.finalRebuttal||'';
+  const fk=document.getElementById('finalKpi');if(fk)fk.value=st.finalKpi||'';
+  const mc=document.getElementById('myContrib');if(mc)mc.value=st.myContrib||'';
+}
+
+function saveState() {
+  try { localStorage.setItem('ax_state', JSON.stringify(getState())); } catch(e){}
+}
+
+function saveProgress() {
+  const blob = new Blob([JSON.stringify(getState(),null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ax_progress_' + JOB_LABEL.replace(/\s/g,'_') + '.json';
+  a.click();
+}
+
+function loadProgress(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try { applyState(JSON.parse(e.target.result)); } catch(err) { alert('파일을 읽을 수 없습니다.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ── 초기화 ──
+window.addEventListener('DOMContentLoaded', ()=>{
+  const socBox = document.getElementById('socraticPromptBox');
+  if (socBox) socBox.textContent = SOCRATIC_PROMPT;
+  try {
+    const saved = localStorage.getItem('ax_state');
+    if(saved) applyState(JSON.parse(saved));
+  } catch(e) {}
+});
+</script>
+</body>
+</html>
